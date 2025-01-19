@@ -4,6 +4,7 @@ import { useParams } from "react-router-dom";
 const NoteGroup = () => {
   const [textContent, setTextContent] = useState("");
   const { groupName } = useParams();
+  const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
 
   const [note, setNote] = useState([
     {
@@ -27,7 +28,6 @@ const NoteGroup = () => {
 
   const [group, setGroup] = useState(null);
 
-
   useEffect(
     () => {
       const groups = JSON.parse(localStorage.getItem('submittedGroups')) || [];
@@ -40,7 +40,6 @@ const NoteGroup = () => {
           createdon: new Date(note.createdon) 
         }));
         setNote(notesWithDateObjects);
-        
       }
     }, [groupName]
   );
@@ -122,7 +121,8 @@ const NoteGroup = () => {
       placeItems: "center",
       position: "fixed",
       top: "0",
-      left: "530px",
+      left: "50%",
+      transform: "translateX(-50%)",
       marginTop: "10px",
       zIndex: "1",
     },
@@ -131,6 +131,7 @@ const NoteGroup = () => {
       backgroundColor: "#001F8B",
       color: "white",
       padding: "20px",
+      paddingLeft: "560px",
       fontSize: "24px",
       fontWeight: "bold",
       position: "fixed",
@@ -140,25 +141,25 @@ const NoteGroup = () => {
     profileContainer: {
       display: "flex",
       alignItems: "center",
+      paddingLeft: "320px",
       gap: "10px",
     },
     profileName: {
       fontSize: "28px",
       fontWeight: "500",
       fontFamily: "Roboto",
-      paddingLeft: "590px",
+      paddingLeft: "50%",
+      transform: "translateX(-50%)",
     },
     notesContainer: {
-      width: "100%",
+      width: "50%",
       maxWidth: "1197px",
-      margin: "20px auto",
-      display: "flex",
+      margin: "110px 0px 20px 10px",
+      display: "flexbox",
       flexDirection: "column",
       gap: "10px",
       overflowY: "auto",
       height: "590px",
-      marginTop: "110px",
-      marginLeft: "450px",
     },
     noteCard: {
       backgroundColor: "white",
@@ -187,31 +188,34 @@ const NoteGroup = () => {
       display: "flex",
       alignItems: "center",
       gap: "10px",
-      width: "100%",
+      width: isMobile?"360px":"100%",
+      maxWidth: "1260px",
       margin: "10 auto",
       backgroundColor: "#001F8B",
       borderRadius: "8px",
       padding: "10px",
       position: "fixed",
       top: "720px",
-      zIndex: "-1",
       color: "white",
       justifyContent: "space-between",
-      left: "0px",
+      left: "340px",
       right: "0px",
       bottom: "0px",
+      paddingLeft: "100px",
     },
     textarea: {
       flex: 1,
       height: "211px",
-      width: "50%",
-      maxWidth: "70%",
+      
+      width: isMobile?"331px":"50%",
+      maxWidth: "90%",
       padding: "10px",
       borderRadius: "8px",
       border: "1px solid #ddd",
       fontSize: "14px",
       position: "static",
-      marginLeft: "438px",
+      marginLeft: "auto",
+      marginRight: "auto",
     },
     sendButton: {
       backgroundColor: "transparent",
@@ -237,6 +241,16 @@ const NoteGroup = () => {
   return (
     <div style={styles.container}>
       <header style={styles.header}>
+        {
+          isMobile && (
+            <button
+              style={{ backgroundColor: "transparent", border: "none", color: "white", fontSize: "24px", cursor: "pointer",width:isMobile ? "auto" : "50px",height:isMobile ? "auto" : "50px", }} 
+              onClick={() => window.history.back()}
+            >
+              {"<"}
+            </button>
+          )
+        }
         <div style={styles.profileContainer}>
           <div style={styles.profileCircle}>{getInitials(groupName)}</div>
           <span style={styles.profileName}>{groupName}</span>
@@ -282,4 +296,4 @@ const NoteGroup = () => {
   );
 };
 
-export default NoteGroup; 
+export default NoteGroup;

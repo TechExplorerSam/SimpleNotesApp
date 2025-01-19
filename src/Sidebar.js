@@ -197,7 +197,7 @@ const Sidebar = () => {
       color: 'white',
       cursor: 'pointer',
       marginTop: '60px',
-      marginLeft: '540px',
+      marginLeft: isMobile ?"16px":'540px',
       width: '154px',
       height: '38px',
     },
