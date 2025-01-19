@@ -1,0 +1,164 @@
+/* .App {
+  text-align: center;
+}
+
+.App-logo {
+  height: 40vmin;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .App-logo {
+    animation: App-logo-spin infinite 20s linear;
+  }
+}
+
+.App-header {
+  background-color: #282c34;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color: white;
+}
+
+.App-link {
+  color: #61dafb;
+}
+
+@keyframes App-logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+} */
+ 
+/* for pcs and desktops*/
+.image{
+  width: 626px;
+  height: 313px;
+  position: absolute;
+  top: 237px;
+  left: 760px;
+  gap: 0px;
+  opacity: 0px;
+  z-index: -200;
+  
+  
+}
+.heading{
+  font-size: 50px;
+  font-weight: 700;
+  font-family: 'Roboto';
+  width: 313px;
+height: 59px;
+position: absolute;
+top: 562px;
+left: 917px;
+opacity: 0px;
+z-index: -100;
+
+
+}
+.para{
+  font-family: Roboto;
+font-size: 22px;
+font-weight: 500;
+line-height: 32px;
+letter-spacing: 0.02em;
+text-align: left;
+text-underline-position: from-font;
+text-decoration-skip-ink: none;
+width: 650px;
+height: 64px;
+position: absolute;
+top: 633px;
+left: 749px;
+gap: 0px;
+opacity: 0px;
+z-index: -100;
+
+
+}
+/* for tablets*/
+
+@media (max-width: 1024px) {
+  .image {
+    width: 80%;
+    height: auto;
+    top: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .heading {
+    font-size: 40px;
+    width: 80%;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 50%;
+  }
+
+  .para {
+    font-size: 18px;
+    width: 80%;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 65%;
+  }
+}
+@media (max-width: 768px) {
+  .image {
+    width: 90%;
+    height: auto;
+    top: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .heading {
+    font-size: 30px;
+    width: 90%;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 45%;
+  }
+
+  .para {
+    font-size: 16px;
+    width: 90%;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 60%;
+  }
+}
+/* for mobile devices*/
+@media (max-width: 480px) {
+  .image {
+    width: 100%;
+    height: auto;
+    top: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .heading {
+    font-size: 25px;
+    width: 90%;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 40%;
+  }
+
+  .para {
+    font-size: 14px;
+    width: 90%;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 55%;
+  }
+}
