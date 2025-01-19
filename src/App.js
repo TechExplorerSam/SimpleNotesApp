@@ -10,7 +10,7 @@ function App() {
       <div className="App">
         <Sidebar />
         <Routes>
-          <Route path="/" element={<Home />} />
+          <Route path="" element={<Home />} />
           <Route path="/:groupName" element={<NoteGroup />} />
         </Routes>
       </div>

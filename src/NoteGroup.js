@@ -4,7 +4,6 @@ import { useParams } from "react-router-dom";
 const NoteGroup = () => {
   const [textContent, setTextContent] = useState("");
   const { groupName } = useParams();
-  const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
 
   const [note, setNote] = useState([
     {
@@ -24,9 +23,6 @@ const NoteGroup = () => {
       .map((word) => word.charAt(0).toUpperCase())
       .join("");
     return initials;
-  };
-  const updateScreenSize = () => {
-    setIsMobile(window.innerWidth <= 768);
   };
 
   const [group, setGroup] = useState(null);
@@ -50,7 +46,7 @@ const NoteGroup = () => {
   );
 
   const getOrdinalSuffix = (day) => {
-    if (day > 3 && day < 21) return "th"; // for dates like 4th, 5th, 6th, etc.
+    if (day > 3 && day < 21) return "th"; 
     switch (day % 10) {
       case 1:
         return "st";
@@ -72,7 +68,6 @@ const NoteGroup = () => {
   };
 
   const handleNoteSubmit = (e) => {
-    
     e.preventDefault();
     if (textContent.trim() === "") {
       alert("Please enter some text");
@@ -107,43 +102,40 @@ const NoteGroup = () => {
       display: "flex",
       flexDirection: "column",
       alignItems: "center",
-      padding: isMobile ? "5px" : "10px",
-
+      padding: "10px",
       fontFamily: "Roboto, sans-serif",
     },
     profileCircle: {
-      width: isMobile ? "40px" : "50px",
-      height: isMobile ? "40px" : "50px",
- borderRadius: "50%",
+      width: "50px",
+      height: "50px",
+      borderRadius: "50%",
       backgroundColor: "#FFFFFF",
       display: "flex",
       justifyContent: "center",
       alignItems: "center",
       color: "#001F8B",
-      fontSize: isMobile ? "16px" : "20px",
+      fontSize: "20px",
       fontWeight: "bold",
       cursor: "pointer",
       marginRight: "20px",
       display: "grid",
       placeItems: "center",
       position: "fixed",
-      top: isMobile ? "5px" : "10px",
-      left: isMobile ? "10px" : "31%",
-      transform: isMobile ? "none" : "translateX(-50%)",
- zIndex: "1",
+      top: "0",
+      left: "530px",
+      marginTop: "10px",
+      zIndex: "1",
     },
     header: {
       width: "100%",
       backgroundColor: "#001F8B",
       color: "white",
-      padding: isMobile ? "10px" : "20px",
-      fontSize: isMobile ? "18px" : "24px",
+      padding: "20px",
+      fontSize: "24px",
       fontWeight: "bold",
       position: "fixed",
       top: "0",
       zIndex: "-1",
-      texAlign: "center",
-      
     },
     profileContainer: {
       display: "flex",
@@ -158,16 +150,15 @@ const NoteGroup = () => {
     },
     notesContainer: {
       width: "100%",
-      maxWidth: "800px",
-      margin: isMobile ? "10px auto" : "20px auto",
+      maxWidth: "1197px",
+      margin: "20px auto",
       display: "flex",
       flexDirection: "column",
       gap: "10px",
       overflowY: "auto",
-      height: isMobile ? "calc(100vh - 150px)" : "calc(100vh - 200px)",
-      paddingTop: isMobile ? "60px" : "80px",
+      height: "590px",
+      marginTop: "110px",
       marginLeft: "450px",
-      
     },
     noteCard: {
       backgroundColor: "white",
@@ -209,27 +200,24 @@ const NoteGroup = () => {
       left: "0px",
       right: "0px",
       bottom: "0px",
-      flexDirection: isMobile ? "column" : "row",
-
     },
     textarea: {
       flex: 1,
       height: "211px",
       width: "50%",
-      maxWidth: isMobile ? "100%" : "1200px",
-      minHeight: isMobile ? "80px" : "100px",
+      maxWidth: "70%",
       padding: "10px",
       borderRadius: "8px",
       border: "1px solid #ddd",
       fontSize: "14px",
       position: "static",
-      marginLeft: "428px",
+      marginLeft: "438px",
     },
     sendButton: {
       backgroundColor: "transparent",
       border: "none",
-      width: isMobile ? "40px" : "50px",
-      height: isMobile ? "40px" : "50px",
+      width: "80px",
+      height: "80px",
       display: "grid",
       placeItems: "center",
       position: "absolute",
@@ -294,4 +282,4 @@ const NoteGroup = () => {
   );
 };
 
-export default NoteGroup;
+export default NoteGroup; 
