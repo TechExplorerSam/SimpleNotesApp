@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import Modal from './Modal';
 import { useEffect, useRef, useState } from 'react';
 
@@ -17,6 +17,7 @@ const Sidebar = () => {
 
   const modalRef = useRef(null);
   const navigate = useNavigate();
+  const location = useLocation();
 
   const getInitials = (groupName) => {
     const words = groupName.split(" ");
@@ -93,6 +94,7 @@ const Sidebar = () => {
   const colors = ['#B38BFA', '#FF79F2', '#43E6FC', '#F19576', '#0047FF', '#6691FF'];
   const styles = {
     sidebar: {
+      display: isMobile && location.pathname !== '/' ? 'none' : 'block',
       width:'100%',
       maxWidth: isMobile ? "100%" : "300px",
       backgroundColor: 'white',

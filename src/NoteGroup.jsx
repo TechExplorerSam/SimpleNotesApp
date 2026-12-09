@@ -3,21 +3,11 @@ import { useParams } from "react-router-dom";
 
 const NoteGroup = () => {
   const [textContent, setTextContent] = useState("");
+  const [searchQuery, setSearchQuery] = useState("");
   const { groupName } = useParams();
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
 
-  const [note, setNote] = useState([
-    {
-      groupName: "My Notes",
-      Notes: "This is a sample note.",
-      createdon: new Date(),
-      creationTime: new Date().toLocaleTimeString([], {
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: true,
-      }),
-    },
-  ]);
+  const [note, setNote] = useState([]);
   const getInitials = (groupName) => {
     const words = groupName.split(" ");
     const initials = words
@@ -32,17 +22,20 @@ const NoteGroup = () => {
     () => {
       const groups = JSON.parse(localStorage.getItem('submittedGroups')) || [];
       const currentGroup = groups.find((group) => group.groupname === groupName);
-      if (currentGroup) {
-        setGroup(currentGroup);
-        setNote(currentGroup.notes);
-        const notesWithDateObjects = currentGroup.notes.map(note => ({
-          ...note,
-          createdon: new Date(note.createdon) 
-        }));
-        setNote(notesWithDateObjects);
-      }
+      setGroup(currentGroup || null);
+      const storedNotes = Array.isArray(currentGroup?.notes) ? currentGroup.notes : [];
+      const notesWithDateObjects = storedNotes.map((note) => ({
+        ...note,
+        createdon: new Date(note.createdon),
+      }));
+      setNote(notesWithDateObjects);
     }, [groupName]
   );
+
+  const normalizedSearch = searchQuery.trim().toLocaleLowerCase();
+  const filteredNotes = note
+    .map((item, index) => ({ item, index }))
+    .filter(({ item }) => String(item.Notes || "").toLocaleLowerCase().includes(normalizedSearch));
 
   const getOrdinalSuffix = (day) => {
     if (day > 3 && day < 21) return "th"; 
@@ -61,8 +54,8 @@ const NoteGroup = () => {
   const formatDate = (date) => {
     const validdate=new Date(date);
     const day = validdate.getDate();
-    const month = date.toLocaleString("default", { month: "short" });
-    const year = date.getFullYear();
+    const month = validdate.toLocaleString("default", { month: "short" });
+    const year = validdate.getFullYear();
     return `${day}${getOrdinalSuffix(day)} ${month} ${year}`;
   };
 
@@ -96,12 +89,29 @@ const NoteGroup = () => {
     setTextContent(""); 
   };
 
+  const handleDeleteNote = (noteIndex) => {
+    if (!window.confirm("Delete this note?")) return;
+
+    const updatedNotes = note.filter((_, index) => index !== noteIndex);
+    setNote(updatedNotes);
+    const groups = JSON.parse(localStorage.getItem("submittedGroups")) || [];
+    const updatedGroups = groups.map((savedGroup) =>
+      savedGroup.groupname === groupName
+        ? { ...savedGroup, notes: updatedNotes }
+        : savedGroup
+    );
+    localStorage.setItem("submittedGroups", JSON.stringify(updatedGroups));
+  };
+
   const styles = {
     container: {
       display: "flex",
       flexDirection: "column",
-      alignItems: "center",
-      padding: "10px",
+      alignItems: "stretch",
+      width: "100%",
+      minHeight: "100vh",
+      boxSizing: "border-box",
+      padding: "0",
       fontFamily: "Roboto, sans-serif",
     },
     profileCircle: {
@@ -116,50 +126,48 @@ const NoteGroup = () => {
       fontSize: "20px",
       fontWeight: "bold",
       cursor: "pointer",
-      marginRight: "20px",
       display: "grid",
       placeItems: "center",
-      position: "fixed",
-      top: "0",
-      left: "50%",
-      transform: "translateX(-50%)",
-      marginTop: "10px",
-      zIndex: "1",
+      position: "static",
     },
     header: {
-      width: "100%",
+      width: isMobile ? "100%" : "calc(100% - 340px)",
+      boxSizing: "border-box",
+      left: isMobile ? "0" : "340px",
       backgroundColor: "#001F8B",
       color: "white",
-      padding: "20px",
-      paddingLeft: "560px",
+      padding: "16px 24px",
       fontSize: "24px",
       fontWeight: "bold",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
       position: "fixed",
       top: "0",
-      zIndex: "-1",
+      zIndex: "2",
     },
     profileContainer: {
       display: "flex",
       alignItems: "center",
-      paddingLeft: "320px",
+      paddingLeft: "0",
       gap: "10px",
     },
     profileName: {
       fontSize: "28px",
       fontWeight: "500",
       fontFamily: "Roboto",
-      paddingLeft: "50%",
-      transform: "translateX(-50%)",
     },
     notesContainer: {
-      width: "50%",
+      width: isMobile ? "calc(100% - 32px)" : "calc(100% - 380px)",
       maxWidth: "1197px",
-      margin: "110px 0px 20px 10px",
-      display: "flexbox",
+      boxSizing: "border-box",
+      margin: isMobile ? "90px 16px 280px" : "110px 20px 280px 360px",
+      display: "flex",
       flexDirection: "column",
       gap: "10px",
       overflowY: "auto",
-      height: "590px",
+      height: "calc(100vh - 400px)",
+      minHeight: "160px",
     },
     noteCard: {
       backgroundColor: "white",
@@ -167,16 +175,37 @@ const NoteGroup = () => {
       padding: "15px",
       boxShadow: "0 2px 4px rgba(0, 0, 0, 0.1)",
     },
+    searchInput: {
+      width: "100%",
+      boxSizing: "border-box",
+      padding: "12px 14px",
+      marginBottom: "14px",
+      border: "1px solid #d8d8e2",
+      borderRadius: "8px",
+      fontSize: "15px",
+    },
+    emptyState: {
+      padding: "28px 16px",
+      color: "#666",
+      textAlign: "center",
+    },
     noteHeader: {
-      display: "grid",
-      gridTemplateColumns: "1fr 1fr ",
-      gap: "390px",
+      display: "flex",
+      flexWrap: "wrap",
+      gap: "10px",
       justifyContent: "space-between",
       alignItems: "center",
       fontSize: "16px",
       fontWeight: "bold",
       marginBottom: "10px",
       paddingTop: "10px",
+    },
+    deleteButton: {
+      border: "none",
+      background: "transparent",
+      color: "#8a2635",
+      cursor: "pointer",
+      fontSize: "13px",
     },
     noteText: {
       fontSize: "14px",
@@ -188,27 +217,26 @@ const NoteGroup = () => {
       display: "flex",
       alignItems: "center",
       gap: "10px",
-      width: isMobile?"360px":"100%",
-      maxWidth: "1260px",
-      margin: "10 auto",
+      width: isMobile ? "100%" : "calc(100% - 340px)",
+      boxSizing: "border-box",
       backgroundColor: "#001F8B",
       borderRadius: "8px",
-      padding: "10px",
+      padding: "12px 20px",
       position: "fixed",
-      top: "720px",
+      top: "auto",
+      height: "250px",
       color: "white",
       justifyContent: "space-between",
-      left: "340px",
+      left: isMobile ? "0" : "340px",
       right: "0px",
       bottom: "0px",
-      paddingLeft: "100px",
     },
     textarea: {
       flex: 1,
-      height: "211px",
-      
-      width: isMobile?"331px":"50%",
-      maxWidth: "90%",
+      height: isMobile ? "180px" : "211px",
+      width: "100%",
+      maxWidth: "100%",
+      boxSizing: "border-box",
       padding: "10px",
       borderRadius: "8px",
       border: "1px solid #ddd",
@@ -225,8 +253,9 @@ const NoteGroup = () => {
       display: "grid",
       placeItems: "center",
       position: "absolute",
-      top: "157px",
-      right: "98px",
+      top: "auto",
+      bottom: "12px",
+      right: "20px",
       borderRadius: "50%",
       color: "white",
       cursor: textContent.trim() ? "pointer" : "not-allowed",
@@ -258,17 +287,39 @@ const NoteGroup = () => {
       </header>
 
       <div style={styles.notesContainer}>
-        {note.map((item, index) => (
-          <div key={index} style={styles.noteCard}>
-            <div style={styles.noteHeader}>
-              <span>{item.groupName}</span>
-              <span>
-                {formatDate(item.createdon)} &bull; {item.creationTime}
-              </span>
+        <input
+          type="search"
+          aria-label="Search notes"
+          placeholder="Search notes in this group..."
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          style={styles.searchInput}
+        />
+        {filteredNotes.length > 0 ? (
+          filteredNotes.map(({ item, index }) => (
+            <div key={index} style={styles.noteCard}>
+              <div style={styles.noteHeader}>
+                <span>{item.groupName}</span>
+                <span>
+                  {formatDate(item.createdon)} &bull; {item.creationTime}
+                </span>
+                <button
+                  type="button"
+                  style={styles.deleteButton}
+                  aria-label="Delete note"
+                  onClick={() => handleDeleteNote(index)}
+                >
+                  Delete
+                </button>
+              </div>
+              <p style={styles.noteText}>{item.Notes}</p>
             </div>
-            <p style={styles.noteText}>{item.Notes}</p>
-          </div>
-        ))}
+          ))
+        ) : (
+          <p style={styles.emptyState}>
+            {normalizedSearch ? "No notes match your search." : "No notes yet. Add your first note below."}
+          </p>
+        )}
       </div>
 
       <div style={styles.textareaContainer}>
